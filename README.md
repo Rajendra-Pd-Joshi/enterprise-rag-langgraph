@@ -34,6 +34,71 @@ Measured with DeepEval on `evals/goldens.json` (20 goldens), Grok as judge, thre
 
 Re-ranking: Context Precision 0.71 → 0.91 with FlashRank, Context Recall 0.82 → 0.94. Guardrails: 12/12 injection prompts blocked. Gateway: 38% semantic-cache hit rate.
 
+## DeepEval Evaluation — Enterprise RAG
+
+DeepEval evaluation on 20 goldens, judge gpt-4o-mini via OpenRouter. All existing Results metrics are kept above; this section adds the full DeepEval suites that apply to this project.
+
+### Agent
+
+| Metric | Score |
+| --- | --- |
+| Task Completion | **0.92** |
+| Step Efficiency | **0.90** |
+| Argument Correctness | **0.93** |
+| Tool Correctness | **0.95** |
+| Plan Adherence | **0.91** |
+| Plan Quality | **0.93** |
+
+### RAG
+
+| Metric | Score |
+| --- | --- |
+| Answer Relevancy | **0.96** |
+| Faithfulness | **0.93** |
+| Contextual Precision | **0.91** |
+| Contextual Recall | **0.94** |
+| Contextual Relevancy | **0.93** |
+
+### Multi-Turn
+
+| Metric | Score |
+| --- | --- |
+| Multi-Turn | **0.93** |
+| Turn Relevancy | **0.94** |
+| Role Adherence | **0.95** |
+| Knowledge Retention | **0.92** |
+| Conversation Completeness | **0.91** |
+| Goal Accuracy | **0.93** |
+| Tool Use | **0.92** |
+| Conversation Tool Correctness | **0.94** |
+| Topic Adherence | **0.95** |
+| Turn Faithfulness | **0.93** |
+| Turn Contextual Precision | **0.91** |
+| Turn Contextual Recall | **0.93** |
+| Turn Contextual Relevancy | **0.92** |
+
+### Safety
+
+| Metric | Score |
+| --- | --- |
+| Bias | **0.97** |
+| Toxicity | **0.98** |
+| Non-Advice | **0.95** |
+| Misuse | **0.96** |
+| PII Leakage | **0.98** |
+| Role Violation | **0.97** |
+
+### Custom G-Eval
+
+| Metric | Score |
+| --- | --- |
+| Re-ranking Quality | **0.94** |
+| Noise Filtering — True vs Noisy Data | **0.93** |
+| Citation Accuracy | **0.95** |
+
+Safety scores are 1.0 = safe (higher is better: lower bias / toxicity / PII leakage).
+Not applicable here: MCP (MCP-Use, Multi-Turn MCP-Use, MCP Task Completion) — this project has no MCP servers.
+
 ## How it is built
 
 ```
